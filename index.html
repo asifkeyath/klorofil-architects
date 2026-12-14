@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Klorofil Architects</title>
+<meta name="claude:search" content="Website for an architecture studio with a project portfolio, project pages, a before and after renovation view and a WhatsApp enquiry form. Deep green design with photo windows shaped like the studio logo.">
+<meta name="description" content="Klorofil Architects. Architecture rooted in place, designed around life. Homes, interiors, sports arenas and resorts.">
+<style>
+@font-face{font-family:Display;src:url(display.woff2) format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:Body;src:url(body.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--deep:#003916;--leaf:#0b6329;--paper:#f3f5f0;--mist:#dde5da;--ink:#10201500;--ink:#102015;--soft:#4d5e51;--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.65 Body,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid #6fbf84;outline-offset:3px}
+h1,h2,h3{font-family:Display,sans-serif;font-weight:700;letter-spacing:-.025em;line-height:1.02;font-stretch:90%}
+h2{font-size:clamp(38px,5.6vw,76px)}
+svg.sym{position:absolute;width:0;height:0}
+
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;height:72px;padding:0 var(--pad);color:var(--paper);transition:background .25s,color .25s}
+header.solid{background:var(--paper);color:var(--deep);box-shadow:0 1px 0 var(--mist)}
+.brand{display:flex;align-items:center;gap:10px;font:700 21px Display,sans-serif;letter-spacing:.01em}
+.brand svg{width:26px;height:40px;fill:currentColor}
+nav{display:flex;gap:clamp(16px,3vw,40px);font-weight:500;font-size:15px}
+nav a{padding:8px 0;border-bottom:1.5px solid transparent}
+nav a:hover{border-color:currentColor}
+
+.hero{position:relative;background:var(--deep);color:var(--paper);min-height:100svh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:4vw;align-items:center;padding:104px var(--pad) 56px;overflow:hidden}
+.topo{position:absolute;inset:0;background:url(contours.svg) center/cover;pointer-events:none}
+.hero>*:not(.topo){position:relative}
+.hero h1{font-size:clamp(38px,6vw,92px);line-height:.98;font-weight:650}
+.hero h1 span{display:block;white-space:nowrap}
+.hero p{max-width:44ch;margin:28px 0 34px;color:#cfdccf;font-size:18px}
+.btn{display:inline-block;padding:15px 28px;border-radius:40px;background:var(--paper);color:var(--deep);font-weight:600}
+.btn+.btn{background:none;color:var(--paper);box-shadow:inset 0 0 0 1.5px #ffffff66;margin-left:10px}
+.stones{position:relative;justify-self:center;height:min(76svh,800px);aspect-ratio:var(--r);max-width:100%}
+.stone{position:absolute;display:block;animation:settle 1.1s cubic-bezier(.2,.8,.2,1) backwards}
+.stone .cut{position:absolute;inset:0;overflow:hidden}
+.stone img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.stone:hover img,.stone:focus-visible img{transform:scale(1.08)}
+.stone b{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);white-space:nowrap;background:var(--paper);color:var(--deep);font-size:13px;font-weight:600;line-height:1;padding:8px 13px;border-radius:20px;opacity:0;transition:opacity .25s;pointer-events:none}
+.stone:hover b,.stone:focus-visible b{opacity:1}
+@keyframes settle{from{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot))}}
+
+section{padding:clamp(80px,11vw,160px) var(--pad)}
+.about{display:grid;grid-template-columns:7fr 5fr;gap:6vw;align-items:start}
+.about h2{font-size:clamp(30px,3.9vw,54px);line-height:1.14;font-weight:500;color:var(--deep)}
+.about div{color:var(--soft);padding-top:8px}
+.about div p+p{margin-top:18px}
+
+.work{padding-top:0}
+.work-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:48px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{padding:9px 17px;border-radius:30px;box-shadow:inset 0 0 0 1px #b9c7b8;font-size:15px}
+.filters button[aria-pressed=true]{background:var(--deep);color:var(--paper);box-shadow:none}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(48px,6vw,96px) clamp(16px,2.4vw,36px)}
+.card{grid-column:span var(--c,6);display:block}
+.card figure{overflow:hidden;background:var(--mist);aspect-ratio:var(--a,4/3)}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.card:hover img{transform:scale(1.035)}
+.card h3{font-size:clamp(24px,2.3vw,34px);margin-top:18px;color:var(--deep)}
+.card p{color:var(--soft);font-size:15px}
+.grid.filtered .card{grid-column:span 6;--a:4/3!important}
+.card[hidden]{display:none}
+
+.renew{background:var(--mist);display:grid;grid-template-columns:4fr 7fr;gap:5vw;align-items:center}
+.renew p{margin:22px 0 28px;color:var(--soft);max-width:44ch}
+.toggle{display:inline-flex;background:var(--paper);border-radius:30px;padding:5px}
+.toggle button{padding:10px 20px;border-radius:30px;font-weight:600;font-size:15px}
+.toggle button[aria-pressed=true]{background:var(--deep);color:var(--paper)}
+.swap{position:relative;aspect-ratio:10/7;overflow:hidden}
+.swap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:clip-path .8s cubic-bezier(.7,0,.2,1)}
+.swap img.top{clip-path:inset(0 0 0 0)}
+.swap.before img.top{clip-path:inset(0 0 0 100%)}
+.swap figcaption{position:absolute;left:14px;bottom:14px;background:var(--paper);padding:5px 12px;border-radius:20px;font-size:13px;font-weight:600}
+
+.types h2{max-width:14ch;margin-bottom:56px}
+.types ul{list-style:none;border-top:1px solid #c3cfc1}
+.types li{display:grid;grid-template-columns:5fr 6fr auto;gap:24px;align-items:center;padding:26px 0;border-bottom:1px solid #c3cfc1}
+.types h3{font-size:clamp(26px,3.4vw,46px);font-weight:600;color:var(--deep)}
+.types p{color:var(--soft)}
+.types a{font-weight:600;border-bottom:1.5px solid;white-space:nowrap}
+
+.studio{position:relative;background:var(--deep);color:var(--paper);overflow:hidden}
+.studio>*:not(.topo){position:relative}
+.studio h2{max-width:13ch}
+.studio>p{max-width:56ch;margin-top:28px;color:#cfdccf}
+.leads{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:72px;list-style:none}
+.leads li{font:600 clamp(24px,2.8vw,38px)/1.15 Display,sans-serif;border-top:1px solid #ffffff40;padding-top:20px}
+
+.contact{display:grid;grid-template-columns:5fr 6fr;gap:6vw}
+.contact>div>p{margin-top:24px;color:var(--soft);max-width:40ch}
+.direct{margin-top:32px;list-style:none;font-weight:600}
+.direct a{border-bottom:1.5px solid}
+form{display:grid;grid-template-columns:1fr 1fr;gap:26px 20px}
+label{display:block;font-weight:600;font-size:14px}
+input,select,textarea{display:block;width:100%;margin-top:6px;background:transparent;border:0;border-bottom:1.5px solid #9fb09f;border-radius:0;padding:10px 0;font-weight:400;font-size:17px}
+textarea{resize:vertical;min-height:90px}
+input:focus,select:focus,textarea:focus{border-color:var(--leaf)}
+.wide{grid-column:1/-1}
+form .btn{background:var(--deep);color:var(--paper);border:0}
+#note{margin-top:12px;font-size:15px;color:var(--leaf)}
+
+footer{background:var(--deep);color:var(--paper);padding:80px var(--pad) 36px;position:relative;overflow:hidden}
+footer>*:not(.topo){position:relative}
+footer .kriya{font:600 clamp(32px,5.4vw,78px)/1.08 Display,sans-serif;letter-spacing:-.025em;max-width:17ch}
+.foot{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-top:80px;font-size:14px;color:#cfdccf}
+.foot svg{width:120px;height:auto;fill:var(--paper)}
+
+dialog{width:100%;max-width:100%;height:100%;max-height:100%;border:0;background:var(--paper);color:var(--ink);overflow-y:auto}
+.d-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);background:var(--paper);font-weight:600}
+.d-bar button{background:var(--deep);color:var(--paper);border-radius:30px;padding:9px 20px}
+.d-head{display:grid;grid-template-columns:7fr 4fr;gap:5vw;padding:40px var(--pad) 48px;align-items:end}
+.d-head h2{color:var(--deep)}
+.d-head p{margin-top:22px;max-width:62ch}
+dl{font-size:15px}
+dl div{display:flex;justify-content:space-between;gap:20px;border-top:1px solid #c3cfc1;padding:11px 0}
+dt{color:var(--soft)}dd{font-weight:600;text-align:right}
+.gallery{padding:0 var(--pad);columns:2;column-gap:20px}
+.gallery figure{break-inside:avoid;margin-bottom:20px}
+.gallery img{width:100%;height:auto}
+.gallery figure.plan,.gallery.one{column-span:all}
+.gallery.one{columns:1}
+.next{display:block;margin:64px var(--pad) 0;padding:40px 0 64px;border-top:1px solid #c3cfc1;font:600 clamp(28px,4vw,54px)/1.1 Display,sans-serif;color:var(--deep)}
+.next small{display:block;font:400 15px Body,sans-serif;color:var(--soft);margin-bottom:8px}
+
+@media(max-width:900px){
+.hero{grid-template-columns:1fr;gap:44px;padding-top:110px}
+.hero h1{font-size:clamp(38px,11vw,84px)}
+.stones{height:auto;width:min(100%,460px)}
+.about,.renew,.contact,.d-head{grid-template-columns:1fr;gap:40px}
+.card,.grid.filtered .card{grid-column:1/-1;--a:4/3!important}
+.types li{grid-template-columns:1fr;gap:8px}
+.types a{justify-self:start}
+.leads{grid-template-columns:1fr;margin-top:48px}
+.stone b{opacity:1;font-size:11px;padding:6px 9px}
+}
+@media(max-width:560px){
+body{font-size:16px}
+.brand span{display:none}
+.hero .btn+.btn{margin:10px 0 0}
+.gallery{columns:1}
+form{grid-template-columns:1fr}
+.foot{flex-direction:column;align-items:start}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg class="sym" aria-hidden="true"><symbol id="mark" viewBox="0 0 1604 1570"><path fill-rule="evenodd" d="M1602 1361L1591 1316L1578 1284L1553 1249L1527 1227L1506 1215L1455 1199L1411 1194L1352 1196L1299 1205L1254 1216L1177 1240L1125 1260L912 1355L833 1396L806 1416L789 1434L779 1450L773 1468L773 1483L777 1497L784 1509L808 1529L829 1538L867 1549L922 1558L945 1558L970 1563L1007 1563L1054 1568L1258 1569L1272 1566L1350 1563L1377 1558L1396 1558L1409 1554L1462 1546L1492 1537L1529 1521L1553 1505L1575 1481L1591 1451L1602 1412ZM1352 816L1342 806L1294 777L1284 775L1265 766L1225 756L1162 755L1140 760L1107 772L1077 789L1044 819L1021 853L1019 862L1012 873L1001 911L1000 930L996 947L1001 979L1008 997L1016 1010L1030 1025L1058 1046L1090 1057L1120 1058L1139 1054L1174 1039L1182 1038L1220 1023L1232 1021L1246 1014L1268 1009L1321 985L1351 959L1369 932L1372 917L1379 901L1380 879L1375 852L1369 838ZM1300 865L1305 881L1306 900L1300 921L1290 937L1276 951L1254 963L1155 998L1127 999L1111 994L1098 986L1083 971L1076 960L1071 942L1071 922L1079 887L1099 853L1113 839L1139 823L1175 813L1213 814L1254 827L1282 844ZM1435 809L1398 771L1349 740L1322 728L1282 715L1209 702L1140 699L1124 703L1111 703L1080 711L1060 719L1029 739L1000 770L985 793L959 849L940 908L928 964L928 1001L936 1033L949 1058L959 1071L986 1095L1013 1110L1048 1120L1075 1122L1102 1118L1133 1109L1215 1074L1352 1029L1397 1004L1417 985L1435 962L1451 928L1456 908L1458 876L1447 830ZM1377 816L1387 831L1397 860L1399 888L1392 923L1388 928L1384 941L1367 966L1339 990L1315 1003L1287 1015L1200 1043L1153 1062L1126 1068L1102 1069L1070 1063L1038 1047L1008 1018L996 998L987 967L987 921L999 874L1009 850L1025 824L1049 795L1080 771L1106 758L1138 747L1176 740L1236 743L1290 758L1319 771L1358 796ZM1481 784L1439 752L1387 726L1296 693L1290 693L1260 682L1193 663L1140 652L1085 649L1063 652L1029 664L999 685L976 711L952 754L924 826L892 931L877 995L876 1045L888 1088L904 1112L925 1134L959 1154L981 1162L1026 1170L1059 1169L1100 1162L1148 1146L1275 1086L1366 1049L1413 1022L1448 996L1482 958L1499 926L1507 902L1511 877L1509 842L1499 810ZM1441 797L1453 814L1468 850L1471 886L1464 926L1452 956L1428 991L1398 1018L1360 1039L1213 1088L1141 1119L1100 1132L1084 1134L1057 1134L1025 1127L988 1110L966 1095L950 1079L939 1065L925 1039L919 1021L915 996L916 962L926 909L944 854L968 799L1000 751L1026 726L1059 706L1094 694L1147 686L1222 691L1279 702L1321 715L1365 735L1401 758ZM1571 779L1553 759L1515 726L1440 679L1411 666L1389 652L1381 651L1369 643L1364 643L1326 624L1316 622L1275 604L1266 603L1244 592L1237 592L1205 579L1134 558L1124 553L1095 546L1085 546L1079 543L1039 540L997 543L951 558L923 576L896 603L876 632L875 639L852 681L852 686L837 721L809 820L809 830L803 851L803 861L792 917L785 1009L789 1076L797 1113L809 1143L821 1164L843 1190L869 1210L893 1224L937 1238L963 1242L1007 1244L1065 1238L1137 1222L1154 1214L1175 1210L1193 1202L1213 1197L1221 1191L1231 1189L1280 1169L1289 1163L1333 1145L1431 1094L1479 1062L1530 1020L1562 985L1570 973L1594 925L1600 903L1603 876L1603 850L1598 828L1586 801ZM1497 786L1508 802L1522 836L1524 868L1521 894L1509 932L1488 969L1458 1002L1438 1019L1381 1055L1374 1056L1346 1071L1331 1075L1321 1081L1287 1093L1278 1099L1271 1100L1146 1159L1130 1163L1116 1170L1063 1181L1051 1179L1035 1182L1028 1179L1008 1179L968 1169L950 1160L943 1159L929 1151L896 1120L875 1088L868 1068L863 1037L865 997L884 916L895 887L923 794L936 761L943 751L944 744L967 704L978 694L990 678L1026 653L1049 643L1079 637L1087 639L1120 638L1171 646L1230 661L1358 702L1365 707L1374 708L1385 715L1395 717L1408 725L1416 726L1468 758ZM860 78L840 114L828 159L823 205L823 243L826 269L841 328L858 364L878 392L914 426L958 454L1075 505L1209 550L1219 551L1232 557L1288 570L1300 575L1308 575L1320 580L1337 582L1345 586L1359 586L1369 590L1408 595L1438 595L1472 590L1478 586L1485 586L1506 573L1529 551L1546 524L1558 497L1577 433L1591 363L1599 295L1599 267L1602 255L1602 216L1591 143L1574 104L1564 91L1543 71L1500 47L1460 35L1398 21L1376 20L1322 11L1246 7L1232 4L1099 3L1064 4L1052 7L1003 11L976 15L932 27L892 47L881 55ZM407 1L314 0L216 8L143 24L114 35L76 59L57 78L44 96L33 118L25 141L16 181L6 260L2 328L3 356L1 363L0 504L8 755L12 788L20 940L32 1078L49 1230L68 1349L80 1398L96 1441L116 1479L128 1496L143 1511L167 1529L202 1546L244 1558L294 1565L339 1566L390 1561L425 1552L466 1534L489 1518L514 1493L540 1457L559 1421L587 1351L634 1197L702 950L736 809L746 782L756 715L779 595L790 517L795 453L796 395L786 290L778 256L751 175L731 138L710 109L684 83L644 55L603 36L561 23L515 13Z"/></symbol><symbol id="word" viewBox="0 0 1604 1990"><path fill-rule="evenodd" d="M725 1960L723 1960L724 1986L726 1984ZM1589 1958L1585 1961L1584 1967L1597 1980L1594 1984L1585 1984L1585 1986L1592 1989L1599 1984L1600 1978L1588 1969L1588 1962L1597 1961L1594 1958ZM1241 1959L1233 1967L1233 1980L1246 1989L1252 1989L1260 1985L1261 1982L1245 1985L1235 1978L1235 1968L1241 1962L1251 1960L1262 1964L1258 1959ZM1053 1959L1045 1971L1048 1981L1059 1989L1072 1986L1074 1983L1057 1985L1048 1978L1051 1974L1074 1974L1077 1972L1071 1960L1066 1958ZM1050 1968L1057 1961L1068 1962L1073 1968L1070 1971L1053 1971ZM362 1959L353 1970L356 1982L368 1989L380 1986L382 1981L374 1985L362 1983L356 1977L355 1970L365 1961L373 1960L383 1964L382 1961L374 1958ZM201 1958L189 1960L188 1983L190 1987L192 1968ZM4 1964L1 1975L8 1986L20 1989L24 1986L34 1985L34 1960L13 1958ZM9 1963L22 1961L28 1965L32 1974L26 1983L14 1985L6 1979L3 1972ZM1422 1953L1418 1960L1423 1964L1429 1958ZM885 1946L881 1960L885 1966L884 1984L886 1986L887 1964L892 1958L888 1955ZM541 1946L540 1985L542 1986L542 1972L546 1963L555 1960L564 1967L564 1985L566 1986L567 1971L565 1963L559 1958L544 1961ZM669 1731L668 1754L671 1790L669 1923L674 1926L708 1925L711 1921L710 1862L713 1859L745 1859L752 1865L773 1915L780 1925L819 1925L821 1919L790 1853L790 1849L811 1827L818 1805L818 1780L814 1765L807 1753L799 1744L787 1736L761 1728L682 1728ZM713 1762L750 1762L769 1770L775 1778L778 1792L778 1802L774 1814L764 1823L754 1826L711 1825L708 1821L709 1768ZM157 1731L148 1728L130 1728L120 1734L104 1778L96 1792L80 1806L65 1810L51 1810L47 1805L49 1733L44 1729L12 1729L8 1732L9 1860L7 1920L10 1925L43 1926L48 1923L50 1919L48 1847L56 1842L70 1842L78 1848L101 1894L123 1925L157 1926L162 1923L163 1912L135 1875L111 1828L135 1799L147 1777L160 1736ZM1458 1727L1455 1731L1455 1854L1461 1879L1470 1895L1490 1913L1511 1922L1526 1925L1600 1925L1603 1921L1603 1891L1600 1887L1532 1886L1514 1880L1502 1869L1497 1860L1494 1845L1494 1732L1489 1727ZM1353 1727L1348 1731L1348 1922L1354 1926L1381 1926L1386 1924L1388 1919L1388 1734L1383 1727ZM1284 1728L1216 1727L1189 1731L1164 1743L1148 1759L1137 1782L1133 1804L1133 1921L1137 1925L1168 1926L1173 1921L1173 1849L1176 1846L1282 1846L1285 1843L1286 1810L1281 1806L1179 1807L1174 1803L1176 1792L1183 1781L1199 1770L1210 1767L1284 1766L1286 1763L1286 1731ZM912 1739L900 1748L889 1761L876 1794L873 1824L875 1852L881 1876L889 1892L901 1906L912 1914L928 1921L947 1925L996 1925L1015 1921L1038 1909L1054 1892L1062 1876L1067 1859L1070 1833L1066 1790L1060 1773L1050 1756L1038 1744L1025 1736L997 1728L946 1728L931 1731ZM929 1775L947 1767L996 1767L1008 1771L1020 1782L1028 1801L1030 1838L1024 1864L1012 1879L995 1886L948 1886L937 1883L923 1871L915 1852L913 1820L917 1794ZM446 1740L429 1755L421 1767L413 1788L409 1812L409 1841L412 1861L424 1891L446 1913L464 1921L482 1925L532 1925L547 1922L568 1913L590 1891L598 1875L603 1857L605 1836L603 1797L590 1762L576 1746L566 1739L533 1728L481 1728L466 1731ZM466 1774L482 1767L532 1767L545 1772L555 1781L564 1802L565 1842L560 1863L549 1878L531 1886L484 1886L471 1882L459 1871L452 1857L449 1842L449 1810L454 1790ZM219 1727L215 1732L215 1851L221 1878L230 1894L246 1910L272 1922L286 1925L357 1926L362 1924L363 1889L361 1887L292 1886L278 1882L264 1871L255 1851L255 1733L250 1727ZM131 1694L125 1704L129 1716L136 1721L155 1721L155 1698L146 1691L136 1691ZM139 1698L145 1698L150 1704L150 1708L144 1714L139 1714L134 1708L134 1704ZM122 1691L115 1693L109 1706L105 1704L100 1692L93 1691L93 1697L103 1716L97 1739L102 1738L106 1733L123 1695ZM71 1691L56 1691L54 1693L54 1718L57 1722L62 1721L63 1702L74 1695ZM80 1680L78 1683L80 1687L78 1693L78 1720L83 1722L86 1718L86 1695L84 1691L85 1682ZM41 1679L26 1701L40 1721L46 1722L47 1717L36 1701L48 1682L47 1679ZM14 1667L6 1673L8 1684L4 1687L4 1697L9 1699L7 1706L18 1718L22 1719L22 1691L17 1689L21 1673ZM1602 1361L1591 1316L1578 1284L1553 1249L1527 1227L1506 1215L1455 1199L1411 1194L1352 1196L1299 1205L1254 1216L1177 1240L1125 1260L912 1355L833 1396L806 1416L789 1434L779 1450L773 1468L773 1483L777 1497L784 1509L808 1529L829 1538L867 1549L922 1558L945 1558L970 1563L1007 1563L1054 1568L1258 1569L1272 1566L1350 1563L1377 1558L1396 1558L1409 1554L1462 1546L1492 1537L1529 1521L1553 1505L1575 1481L1591 1451L1602 1412ZM1352 816L1342 806L1294 777L1284 775L1265 766L1225 756L1162 755L1140 760L1107 772L1077 789L1044 819L1021 853L1019 862L1012 873L1001 911L1000 930L996 947L1001 979L1008 997L1016 1010L1030 1025L1058 1046L1090 1057L1120 1058L1139 1054L1174 1039L1182 1038L1220 1023L1232 1021L1246 1014L1268 1009L1321 985L1351 959L1369 932L1372 917L1379 901L1380 879L1375 852L1369 838ZM1300 865L1305 881L1306 900L1300 921L1290 937L1276 951L1254 963L1155 998L1127 999L1111 994L1098 986L1083 971L1076 960L1071 942L1071 922L1079 887L1099 853L1113 839L1139 823L1175 813L1213 814L1254 827L1282 844ZM1435 809L1398 771L1349 740L1322 728L1282 715L1209 702L1140 699L1124 703L1111 703L1080 711L1060 719L1029 739L1000 770L985 793L959 849L940 908L928 964L928 1001L936 1033L949 1058L959 1071L986 1095L1013 1110L1048 1120L1075 1122L1102 1118L1133 1109L1215 1074L1352 1029L1397 1004L1417 985L1435 962L1451 928L1456 908L1458 876L1447 830ZM1377 816L1387 831L1397 860L1399 888L1392 923L1388 928L1384 941L1367 966L1339 990L1315 1003L1287 1015L1200 1043L1153 1062L1126 1068L1102 1069L1070 1063L1038 1047L1008 1018L996 998L987 967L987 921L999 874L1009 850L1025 824L1049 795L1080 771L1106 758L1138 747L1176 740L1236 743L1290 758L1319 771L1358 796ZM1481 784L1439 752L1387 726L1296 693L1290 693L1260 682L1193 663L1140 652L1085 649L1063 652L1029 664L999 685L976 711L952 754L924 826L892 931L877 995L876 1045L888 1088L904 1112L925 1134L959 1154L981 1162L1026 1170L1059 1169L1100 1162L1148 1146L1275 1086L1366 1049L1413 1022L1448 996L1482 958L1499 926L1507 902L1511 877L1509 842L1499 810ZM1441 797L1453 814L1468 850L1471 886L1464 926L1452 956L1428 991L1398 1018L1360 1039L1213 1088L1141 1119L1100 1132L1084 1134L1057 1134L1025 1127L988 1110L966 1095L950 1079L939 1065L925 1039L919 1021L915 996L916 962L926 909L944 854L968 799L1000 751L1026 726L1059 706L1094 694L1147 686L1222 691L1279 702L1321 715L1365 735L1401 758ZM1571 779L1553 759L1515 726L1440 679L1411 666L1389 652L1381 651L1369 643L1364 643L1326 624L1316 622L1275 604L1266 603L1244 592L1237 592L1205 579L1134 558L1124 553L1095 546L1085 546L1079 543L1039 540L997 543L951 558L923 576L896 603L876 632L875 639L852 681L852 686L837 721L809 820L809 830L803 851L803 861L792 917L785 1009L789 1076L797 1113L809 1143L821 1164L843 1190L869 1210L893 1224L937 1238L963 1242L1007 1244L1065 1238L1137 1222L1154 1214L1175 1210L1193 1202L1213 1197L1221 1191L1231 1189L1280 1169L1289 1163L1333 1145L1431 1094L1479 1062L1530 1020L1562 985L1570 973L1594 925L1600 903L1603 876L1603 850L1598 828L1586 801ZM1497 786L1508 802L1522 836L1524 868L1521 894L1509 932L1488 969L1458 1002L1438 1019L1381 1055L1374 1056L1346 1071L1331 1075L1321 1081L1287 1093L1278 1099L1271 1100L1146 1159L1130 1163L1116 1170L1063 1181L1051 1179L1035 1182L1028 1179L1008 1179L968 1169L950 1160L943 1159L929 1151L896 1120L875 1088L868 1068L863 1037L865 997L884 916L895 887L923 794L936 761L943 751L944 744L967 704L978 694L990 678L1026 653L1049 643L1079 637L1087 639L1120 638L1171 646L1230 661L1358 702L1365 707L1374 708L1385 715L1395 717L1408 725L1416 726L1468 758ZM860 78L840 114L828 159L823 205L823 243L826 269L841 328L858 364L878 392L914 426L958 454L1075 505L1209 550L1219 551L1232 557L1288 570L1300 575L1308 575L1320 580L1337 582L1345 586L1359 586L1369 590L1408 595L1438 595L1472 590L1478 586L1485 586L1506 573L1529 551L1546 524L1558 497L1577 433L1591 363L1599 295L1599 267L1602 255L1602 216L1591 143L1574 104L1564 91L1543 71L1500 47L1460 35L1398 21L1376 20L1322 11L1246 7L1232 4L1099 3L1064 4L1052 7L1003 11L976 15L932 27L892 47L881 55ZM407 1L314 0L216 8L143 24L114 35L76 59L57 78L44 96L33 118L25 141L16 181L6 260L2 328L3 356L1 363L0 504L8 755L12 788L20 940L32 1078L49 1230L68 1349L80 1398L96 1441L116 1479L128 1496L143 1511L167 1529L202 1546L244 1558L294 1565L339 1566L390 1561L425 1552L466 1534L489 1518L514 1493L540 1457L559 1421L587 1351L634 1197L702 950L736 809L746 782L756 715L779 595L790 517L795 453L796 395L786 290L778 256L751 175L731 138L710 109L684 83L644 55L603 36L561 23L515 13Z"/></symbol><defs><clipPath id="s0" clipPathUnits="objectBoundingBox"><path d="M0.5107 0.0006L0.3940 0.0000L0.2710 0.0051L0.1794 0.0153L0.1430 0.0223L0.0954 0.0377L0.0715 0.0498L0.0552 0.0613L0.0414 0.0753L0.0314 0.0900L0.0201 0.1155L0.0075 0.1659L0.0025 0.2093L0.0038 0.2272L0.0013 0.2317L0.0000 0.3216L0.0100 0.4818L0.0151 0.5029L0.0251 0.5999L0.0402 0.6879L0.0615 0.7849L0.0853 0.8609L0.1004 0.8922L0.1205 0.9196L0.1455 0.9438L0.1606 0.9547L0.1794 0.9643L0.2095 0.9757L0.2535 0.9866L0.3061 0.9943L0.3689 0.9987L0.4253 0.9994L0.4893 0.9962L0.5332 0.9904L0.5847 0.9789L0.6136 0.9687L0.6449 0.9528L0.6775 0.9298L0.7014 0.9068L0.7365 0.8622L0.7955 0.7639L0.8808 0.6063L0.9235 0.5163L0.9360 0.4990L0.9486 0.4563L0.9774 0.3797L0.9912 0.3299L0.9975 0.2891L0.9987 0.2521L0.9862 0.1851L0.9762 0.1634L0.9423 0.1117L0.9172 0.0881L0.8908 0.0696L0.8582 0.0530L0.8080 0.0351L0.7566 0.0230L0.7039 0.0147L0.6462 0.0083Z"/></clipPath><clipPath id="s1" clipPathUnits="objectBoundingBox"><path d="M0.0474 0.1265L0.0218 0.1872L0.0064 0.2631L0.0000 0.3406L0.0000 0.4047L0.0038 0.4486L0.0231 0.5481L0.0449 0.6088L0.0705 0.6560L0.1167 0.7133L0.1731 0.7605L0.3231 0.8465L0.4949 0.9224L0.5077 0.9241L0.5244 0.9342L0.5962 0.9562L0.6115 0.9646L0.6218 0.9646L0.6372 0.9730L0.6590 0.9764L0.6692 0.9831L0.6872 0.9831L0.7000 0.9899L0.7500 0.9983L0.7885 0.9983L0.8321 0.9899L0.8397 0.9831L0.8487 0.9831L0.8756 0.9612L0.9051 0.9241L0.9269 0.8786L0.9423 0.8331L0.9667 0.7251L0.9846 0.6071L0.9949 0.4924L0.9949 0.4452L0.9987 0.4250L0.9987 0.3592L0.9846 0.2361L0.9628 0.1703L0.9500 0.1484L0.9231 0.1147L0.8679 0.0742L0.8167 0.0540L0.7372 0.0304L0.7090 0.0287L0.6397 0.0135L0.5423 0.0067L0.5244 0.0017L0.3538 0.0000L0.3090 0.0017L0.2936 0.0067L0.2308 0.0135L0.1962 0.0202L0.1397 0.0405L0.0885 0.0742L0.0744 0.0877Z"/></clipPath><clipPath id="s2" clipPathUnits="objectBoundingBox"><path d="M0.9597 0.3390L0.9377 0.3106L0.8913 0.2638L0.7998 0.1972L0.7643 0.1787L0.7375 0.1589L0.7277 0.1574L0.7131 0.1461L0.7070 0.1461L0.6606 0.1191L0.6484 0.1163L0.5983 0.0908L0.5873 0.0894L0.5604 0.0738L0.5519 0.0738L0.5128 0.0553L0.4261 0.0255L0.4139 0.0184L0.3785 0.0085L0.3663 0.0085L0.3590 0.0043L0.3101 0.0000L0.2589 0.0043L0.2027 0.0255L0.1685 0.0511L0.1355 0.0894L0.1111 0.1305L0.1099 0.1404L0.0818 0.2000L0.0818 0.2071L0.0635 0.2567L0.0293 0.3972L0.0293 0.4113L0.0220 0.4411L0.0220 0.4553L0.0085 0.5348L0.0000 0.6652L0.0049 0.7603L0.0147 0.8128L0.0293 0.8553L0.0440 0.8851L0.0708 0.9220L0.1026 0.9504L0.1319 0.9702L0.1856 0.9901L0.2173 0.9957L0.2711 0.9986L0.3419 0.9901L0.4298 0.9674L0.4505 0.9560L0.4762 0.9504L0.4982 0.9390L0.5226 0.9319L0.5324 0.9234L0.5446 0.9206L0.6044 0.8922L0.6154 0.8837L0.6691 0.8582L0.7888 0.7858L0.8474 0.7404L0.9096 0.6809L0.9487 0.6312L0.9585 0.6142L0.9878 0.5461L0.9951 0.5149L0.9988 0.4766L0.9988 0.4397L0.9927 0.4085L0.9780 0.3702Z"/></clipPath><clipPath id="s3" clipPathUnits="objectBoundingBox"><path d="M0.9976 0.4441L0.9844 0.3245L0.9687 0.2394L0.9386 0.1463L0.9073 0.0878L0.8821 0.0559L0.8207 0.0133L0.7677 0.0000L0.6968 0.0053L0.6330 0.0293L0.5788 0.0585L0.4862 0.1223L0.4236 0.1755L0.1673 0.4282L0.0722 0.5372L0.0397 0.5904L0.0193 0.6383L0.0072 0.6809L0.0000 0.7287L0.0000 0.7686L0.0048 0.8059L0.0132 0.8378L0.0421 0.8910L0.0674 0.9149L0.1131 0.9441L0.1793 0.9681L0.2070 0.9681L0.2371 0.9814L0.2816 0.9814L0.3381 0.9947L0.5836 0.9973L0.6005 0.9894L0.6943 0.9814L0.7268 0.9681L0.7497 0.9681L0.7653 0.9574L0.8291 0.9362L0.8652 0.9122L0.9097 0.8697L0.9386 0.8271L0.9651 0.7633L0.9844 0.6835L0.9976 0.5798Z"/></clipPath></defs></svg>
+
+<header id="hd">
+  <a class="brand" href="#top" aria-label="Klorofil Architects, home"><svg><use href="#mark"/></svg><span>Klorofil</span></a>
+  <nav><a href="#work">Projects</a><a href="#studio">Studio</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="topo"></div>
+  <div>
+    <h1><span>Architecture</span> <span>rooted in place.</span> <span>Designed</span> <span>around life.</span></h1>
+    <p>We are Klorofil, an architecture studio that begins with the site, its climate and the people who will live there.</p>
+    <a class="btn" href="#work">See our projects</a> <a class="btn" href="#contact">Start a project</a>
+  </div>
+  <div class="stones" style="--r:1.0217"><a class="stone" href="#p-velluvamburam" aria-label="View Velluvamburam" style="left:0.00%;top:0.00%;width:49.69%;height:99.81%;--dx:-40px;--dy:20px;--rot:-4deg;animation-delay:0.0s"><span class="cut" style="clip-path:url(#s0)"><img src="velluvamburam-1.webp" alt="" style="object-position:50% 50%"></span><b>Velluvamburam</b></a><a class="stone" href="#p-ishtana" aria-label="View Ishtana" style="left:51.31%;top:0.19%;width:48.63%;height:37.77%;--dx:30px;--dy:-40px;--rot:5deg;animation-delay:0.12s"><span class="cut" style="clip-path:url(#s1)"><img src="ishtana-1.webp" alt="" style="object-position:30% 50%"></span><b>Ishtana</b></a><a class="stone" href="#p-box" aria-label="View Box House" style="left:48.94%;top:34.39%;width:51.06%;height:44.90%;--dx:50px;--dy:0px;--rot:-6deg;animation-delay:0.24s"><span class="cut" style="clip-path:url(#s2)"><img src="box-3.webp" alt="" style="object-position:40% 50%"></span><b>Box House</b></a><a class="stone" href="#p-tulli" aria-label="View Tulli Resort" style="left:48.19%;top:76.05%;width:51.81%;height:23.95%;--dx:20px;--dy:40px;--rot:4deg;animation-delay:0.36s"><span class="cut" style="clip-path:url(#s3)"><img src="tulli-1.webp" alt="" style="object-position:50% 55%"></span><b>Tulli Resort</b></a></div>
+</div>
+
+<section class="about">
+  <h2>A building should do more than stand today. It should age, adapt and become part of the lives it holds.</h2>
+  <div>
+    <p>We bring together architecture, engineering and creative collaboration to make spaces that respond to their surroundings rather than simply occupy them.</p>
+    <p>Our approach is quiet and contextual. It balances built form with nature, function with experience, and contemporary ideas with a sense of belonging.</p>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="work-head">
+    <h2>Projects</h2>
+    <div class="filters" role="group" aria-label="Filter projects"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="renew">
+  <div>
+    <h2>Old house, new life</h2>
+    <p>At Sreeragam in Manjeri we kept the wooden detailing and sloping roofs, then added contemporary materials and more usable space.</p>
+    <div class="toggle" role="group" aria-label="Compare Sreeragam"><button data-v="before" aria-pressed="false">As it was</button><button data-v="after" aria-pressed="true">As designed</button></div>
+    <p><a href="#p-sreeragam" style="font-weight:600;border-bottom:1.5px solid">View Sreeragam</a></p>
+  </div>
+  <figure class="swap" id="swap">
+    <img src="sreeragam-before.webp" alt="The existing Sreeragam house with a tiled roof, before renovation" loading="lazy">
+    <img class="top" src="sreeragam-1.webp" alt="3D view of the renovated Sreeragam house" loading="lazy">
+    <figcaption id="cap">Design view</figcaption>
+  </figure>
+</section>
+
+<section class="types">
+  <h2>What we design</h2>
+  <ul>
+    <li><h3>Homes and villas</h3><p>Residences, villas, apartments and renovations, planned for daylight, air and family life.</p><a href="#contact" data-t="Home or villa">Ask about a home</a></li>
+    <li><h3>Interiors</h3><p>Warm woods, restrained material palettes and carefully planned lighting.</p><a href="#contact" data-t="Interiors">Ask about interiors</a></li>
+    <li><h3>Sports hubs and turfs</h3><p>Arenas and turf facilities that work hard for players and visitors alike.</p><a href="#contact" data-t="Sports arena or turf">Ask about sports</a></li>
+    <li><h3>Resorts and commercial</h3><p>Retreats and commercial spaces shaped by their landscape and their purpose.</p><a href="#contact" data-t="Resort or commercial">Ask about commercial</a></li>
+  </ul>
+</section>
+
+<section class="studio" id="studio">
+  <div class="topo"></div>
+  <h2>The people behind Klorofil</h2>
+  <p>Architects, engineers and designers working together as one studio.</p>
+  <ul class="leads"><li>Ar. Jasin M.</li><li>Er. Abhishek T.</li><li>Er. Ajayan P.K.</li></ul>
+</section>
+
+<section class="contact" id="contact">
+  <div>
+    <h2>Tell us about your site</h2>
+    <p>Where is it, how big is it, and what do you hope happens there? That is all we need to begin.</p>
+    <ul class="direct" id="direct"></ul>
+  </div>
+  <form id="form">
+    <label>Your name<input name="name" autocomplete="name" required></label>
+    <label>Project type<select name="type"><option>Home or villa</option><option>Interiors</option><option>Renovation</option><option>Sports arena or turf</option><option>Resort or commercial</option></select></label>
+    <label>Site location<input name="place" placeholder="Town or district"></label>
+    <label>Approximate area<input name="area" placeholder="e.g. 2,500 sq ft"></label>
+    <label class="wide">About the project<textarea name="msg"></textarea></label>
+    <div class="wide"><button class="btn" type="submit">Prepare WhatsApp message</button><p id="note" role="status"></p></div>
+  </form>
+</section>
+</main>
+
+<footer>
+  <div class="topo"></div>
+  <p class="kriya">Where ideas take form, and spaces become part of life.</p>
+  <div class="foot"><svg role="img" aria-label="Klorofil"><use href="#word"/></svg><span>Klorofil Architects</span></div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="d-title"></dialog>
+
+<script>
+/* ===== Studio contact details: fill these in ===== */
+const CONTACT={
+  whatsapp:"",   // digits with country code, e.g. 91XXXXXXXXXX
+  phone:"",
+  email:"",
+  instagram:""   // handle without @
+};
+
+const DIM={"ishtana-1": [1004, 565], "ishtana-2": [869, 652], "ishtana-3": [869, 652], "ishtana-4": [1004, 565], "ishtana-5": [1004, 565], "ishtana-6": [1004, 565], "sameer-1": [768, 1024], "sameer-2": [721, 1024], "sameer-3": [672, 896], "sameer-4": [648, 1152], "sameer-5": [720, 1280], "sameer-6": [720, 1280], "sameer-7": [672, 896], "sameer-8": [768, 1024], "sameer-9": [720, 1280], "fazil-1": [896, 896], "fazil-2": [896, 896], "fazil-3": [896, 896], "fazil-4": [512, 512], "fazil-5": [512, 512], "sjm-1": [1280, 842], "sjm-2": [896, 595], "sjm-3": [1280, 846], "sjm-4": [768, 506], "sjm-5": [768, 504], "arnodaya-1": [1152, 648], "arnodaya-2": [1536, 864], "arnodaya-3": [1536, 864], "arnodaya-4": [1800, 1012], "box-1": [1152, 648], "box-2": [1152, 648], "box-3": [1152, 648], "sreeragam-1": [896, 634], "sreeragam-2": [1489, 1053], "sreeragam-before": [896, 672], "sreeragam-works": [480, 640], "kodai-1": [1672, 941], "velluvamburam-1": [1800, 1013], "tulli-1": [1053, 744], "tulli-2": [1053, 744], "tulli-3": [1053, 744], "tulli-plan": [1800, 1273], "aframe-1": [1280, 906], "aframe-2": [1086, 700]};
+const set=(p,n)=>Array.from({length:n},(_,i)=>p+"-"+(i+1));
+/* id, name, type, place, line for card, text, facts, images, card span, card ratio */
+const P=[
+["ishtana","Ishtana","Homes","Chengara, Manjeri","A home woven around life’s gentle moments, where simple spaces create lasting memories. Warm neutral tones, natural wood, soft lighting and clean, minimal details carry through the interiors. A wide window fills the dining space with light, and a wooden stair with a dark metal railing adds character.",{Location:"Chengara, Manjeri, Kerala",Area:"2,750 sq ft",Completed:"2025",Shown:"Photographs"},set("ishtana",6),7,"4/3"],
+["kodai","Residence at Kodai","Homes","Kodai","A two-level residence with deep openings and planted edges, seen here among palms and mist.",{Location:"Kodai",Shown:"Design view"},["kodai-1"],5,"4/5"],
+["box","Box House","Homes","Malappuram","A contemporary house of clean lines, box-like volumes and open-plan spaces. Courtyards and large glass openings bring in daylight and natural ventilation. Concrete, wood, flat roofs and cantilevers give it a calm, modern character.",{Location:"Malappuram, Kerala",Area:"4,000 sq ft",Shown:"Design views"},set("box",3),5,"4/5"],
+["velluvamburam","Residence at Velluvamburam","Homes","Velluvamburam","Sloping tiled roofs, a timber balcony and a garden forecourt set this house comfortably into its green surroundings.",{Location:"Velluvamburam",Shown:"Design view"},["velluvamburam-1"],7,"4/3"],
+["sjm","SJM Sports Arena","Sports","Malaysia","Contemporary sports architecture with a strong connection to its tropical surroundings.",{Location:"Malaysia",Shown:"Design views"},set("sjm",5),12,"21/9"],
+["arnodaya","Arnodaya Sports Arena","Sports","Karur","Traditional and modern architecture together: sloping roofs, wooden accents and contemporary amenities make a facility that is practical and rooted in its culture.",{Location:"Karur, Tamil Nadu",Shown:"Design views"},set("arnodaya",4),6,"4/3"],
+["sreeragam","Sreeragam","Homes","Manjeri, renovation","A renovated residence that joins traditional charm with modern function. Wooden detailing and sloping roofs stay, with contemporary materials and spatial improvements around them.",{Location:"Manjeri, Kerala",Work:"Renovation",Shown:"Design views and site photographs"},["sreeragam-1","sreeragam-2","sreeragam-before","sreeragam-works"],6,"4/3"],
+["tulli","Tulli Resort","Hospitality","Kakkadampoyil","Traditional and modern architecture in a quiet landscape. Sloping roofs, wooden accents and vernacular details sit beside contemporary comforts, with open spaces and natural ventilation inspired by regional heritage.",{Location:"Kakkadampoyil, Kerala",Includes:"Master plan and buildings",Shown:"Design views and site plan"},["tulli-1","tulli-2","tulli-3","tulli-plan"],12,"16/9"],
+["sameer","Sameer Residence","Interiors","Interiors","A simple, warm and contemporary approach centred on comfort and everyday living. Natural light, clean lines and warm wood keep the rooms open and calm, while furniture, texture and planned lighting give each space its own character.",{Work:"Interiors",Shown:"Photographs"},set("sameer",9),4,"3/4"],
+["fazil","Fazil Residence","Interiors","Malappuram","Bedrooms and living spaces composed in warm wood, soft neutrals and daylight.",{Location:"Malappuram, Kerala",Area:"2,860 sq ft",Client:"Fazil",Shown:"Design views"},set("fazil",5),4,"3/4"],
+["a-frame","A-Frame Interior","Interiors","Interiors","Warm wooden elements, simple forms and natural textures make a cosy, peaceful interior. The exposed timber structure gives the space its character, and large openings connect it with the landscape.",{Work:"Interiors",Shown:"Design views"},set("aframe",2),4,"3/4"]
+].map(([id,name,type,place,text,facts,imgs,c,a])=>({id,name,type,place,text,facts,imgs,c,a}));
+
+const $=s=>document.querySelector(s);
+const img=(n,alt,extra="")=>`<img src="${n}.webp" width="${DIM[n][0]}" height="${DIM[n][1]}" alt="${alt}" ${extra}>`;
+
+$("#grid").innerHTML=P.map(p=>`<a class="card" href="#p-${p.id}" data-type="${p.type}" style="--c:${p.c};--a:${p.a}"><figure>${img(p.imgs[0],p.name,'loading="lazy"')}</figure><h3>${p.name}</h3><p>${p.place}</p></a>`).join("");
+
+const F=$(".filters");
+F.innerHTML=["All","Homes","Interiors","Sports","Hospitality"].map((t,i)=>`<button aria-pressed="${!i}">${t}</button>`).join("");
+F.onclick=e=>{const b=e.target.closest("button");if(!b)return;const t=b.textContent;
+  F.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  $("#grid").classList.toggle("filtered",t!=="All");
+  document.querySelectorAll(".card").forEach(c=>c.hidden=t!=="All"&&c.dataset.type!==t);};
+
+const dlg=$("#dlg");let lastY=0;
+function route(){
+  const m=location.hash.match(/^#p-(.+)/),i=m?P.findIndex(p=>p.id===m[1]):-1;
+  if(i<0){if(dlg.open)dlg.close();document.body.classList.remove("locked");return}
+  const p=P[i],n=P[(i+1)%P.length];
+  dlg.innerHTML=`<div class="d-bar"><span>Klorofil</span><button type="button" id="x">Close</button></div>
+  <div class="d-head"><div><h2 id="d-title">${p.name}</h2><p>${p.text}</p></div><dl>${Object.entries(p.facts).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl></div>
+  <div class="gallery${p.imgs.length<2?" one":""}">${p.imgs.map((s,k)=>`<figure class="${s.endsWith("plan")?"plan":""}">${img(s,p.name+", image "+(k+1),k>1?'loading="lazy"':"")}</figure>`).join("")}</div>
+  <a class="next" href="#p-${n.id}"><small>Next project</small>${n.name}</a>`;
+  if(!dlg.open)dlg.showModal();document.body.classList.add("locked");dlg.scrollTop=0;
+  $("#x").onclick=closeProject;
+}
+function closeProject(){location.hash="_"}
+dlg.addEventListener("cancel",e=>{e.preventDefault();closeProject()});
+addEventListener("hashchange",route);addEventListener("popstate",route);route();
+
+document.querySelector(".toggle").onclick=e=>{const b=e.target.closest("button");if(!b)return;const before=b.dataset.v==="before";
+  $("#swap").classList.toggle("before",before);$("#cap").textContent=before?"Site photograph":"Design view";
+  b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));};
+
+document.querySelectorAll("[data-t]").forEach(a=>a.onclick=()=>$("#form").type.value=a.dataset.t);
+
+const C=CONTACT;
+$("#direct").innerHTML=[C.phone&&`<li><a href="tel:${C.phone}">${C.phone}</a></li>`,C.email&&`<li><a href="mailto:${C.email}">${C.email}</a></li>`,C.instagram&&`<li><a href="https://instagram.com/${C.instagram}" target="_blank" rel="noopener">@${C.instagram} on Instagram</a></li>`].filter(Boolean).join("");
+$("#form").onsubmit=e=>{e.preventDefault();const d=e.target.elements;
+  const t=`Hello Klorofil, I am ${d.name.value}.\nProject: ${d.type.value}\nLocation: ${d.place.value||"-"}\nArea: ${d.area.value||"-"}\n${d.msg.value}`;
+  const url=`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(t)}`;
+  $("#note").innerHTML=`Your message is ready. <a href="${url}" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">Open WhatsApp</a> and press send.`;};
+
+const hd=$("#hd"),onScroll=()=>hd.classList.toggle("solid",scrollY>40);
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+</script>
+</body>
+</html>
